@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Venue{% endblock %}
+
+{% block body %}
+    <h1>Venue</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ venue.id }}</td>
+            </tr>
+            <tr>
+                <th>Event</th>
+                <td>{{ venue.Event }}</td>
+            </tr>
+            <tr>
+                <th>User</th>
+                <td>{{ venue.User }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_venue_index') }}">back to list</a>
+
+    <a href="{{ path('app_venue_edit', {'id': venue.id}) }}">edit</a>
+
+    {{ include('venue/_delete_form.html.twig') }}
+{% endblock %}
